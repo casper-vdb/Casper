@@ -118,7 +118,7 @@ To quickly get started with Casper, follow these steps:
 **1. Download the latest release:**
 
 ```bash
-wget https://github.com/casper-vdb/casper/releases/download/v0.2.0/casper-x86_64-unknown-linux-gnu.tar.gz
+wget https://github.com/casper-vdb/casper/releases/download/v0.2.1/casper-x86_64-unknown-linux-gnu.tar.gz
 ```
 
 **2. Extract the downloaded archive:**
@@ -202,14 +202,14 @@ Casper provides client libraries for several programming languages:
 
 Casper exposes an HTTP API for managing collections, indexing (HNSW), inserts/updates/deletes, and search. For full endpoint descriptions and curl examples, see the documentation:
 
-- [API Docs](docs/v0.2.0/api.md)
-- [Configuration Docs](docs/v0.2.0/config.md)
+- [API Docs](docs/v0.2.1/api.md)
+- [Configuration Docs](docs/v0.2.1/config.md)
 
 ## Cluster Mode
 
 Casper runs as a cluster of full replicas under one Raft group. Every write goes through the Raft log and is durable on a majority; any node may lead, and followers serve reads.
 
-By default the server runs in `standalone` mode. To enable clustering, pass `--cluster-role` and configure replication. The full set of flags is documented in [docs/config.md](docs/v0.2.0/config.md).
+By default the server runs in `standalone` mode. To enable clustering, pass `--cluster-role` and configure replication. The full set of flags is documented in [docs/config.md](docs/v0.2.1/config.md).
 
 ### Run standalone
 
