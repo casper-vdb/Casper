@@ -251,4 +251,10 @@ A write that reaches a follower is refused with `405` and the leader's address.
 - **Scalability**: Designed to handle large-scale data with ease.
 - **Robust and Reliable**: Built in Rust for high performance even under heavy loads.
 
+## Examples
+
+- [Standalone](examples/standalone/README.md)
+- [Cluster](examples/cluster/README.md)
+- [Cluster with TLS](examples/tls/README.md)
+
 ---

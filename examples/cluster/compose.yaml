@@ -1,0 +1,62 @@
+services:
+  node1:
+    image: alexryzhickov/casper:v0.2.1
+    command: >-
+      --host 0.0.0.0
+      --raft-uri node1:7224
+      --replication-uri node1:7223
+      --http-uri localhost:7222
+    environment:
+      LICENSE_TOKEN: ${LICENSE_TOKEN:?}
+    ports:
+      - 7222:7222
+    volumes:
+      - ./node1.yaml:/config/production.yaml:ro
+      - node1:/storage
+    restart: on-failure:3
+    stop_grace_period: 30s
+
+  node2:
+    image: alexryzhickov/casper:v0.2.1
+    command: >-
+      --host 0.0.0.0
+      --raft-uri node2:7234
+      --replication-uri node2:7233
+      --http-uri localhost:7232
+      --bootstrap node1:7224
+    environment:
+      LICENSE_TOKEN: ${LICENSE_TOKEN:?}
+    ports:
+      - 7232:7232
+    volumes:
+      - ./node2.yaml:/config/production.yaml:ro
+      - node2:/storage
+    restart: on-failure:3
+    stop_grace_period: 30s
+    depends_on:
+      - node1
+
+  node3:
+    image: alexryzhickov/casper:v0.2.1
+    command: >-
+      --host 0.0.0.0
+      --raft-uri node3:7244
+      --replication-uri node3:7243
+      --http-uri localhost:7242
+      --bootstrap node1:7224
+    environment:
+      LICENSE_TOKEN: ${LICENSE_TOKEN:?}
+    ports:
+      - 7242:7242
+    volumes:
+      - ./node3.yaml:/config/production.yaml:ro
+      - node3:/storage
+    restart: on-failure:3
+    stop_grace_period: 30s
+    depends_on:
+      - node1
+
+volumes:
+  node1:
+  node2:
+  node3:
