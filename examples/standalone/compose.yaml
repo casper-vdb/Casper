@@ -1,0 +1,16 @@
+services:
+  casper:
+    image: alexryzhickov/casper:v0.2.1
+    command: --host 0.0.0.0
+    environment:
+      LICENSE_TOKEN: ${LICENSE_TOKEN:?}
+    ports:
+      - 7222:7222
+    volumes:
+      - ./config.yaml:/config/production.yaml:ro
+      - storage:/storage
+    restart: on-failure:3
+    stop_grace_period: 30s
+
+volumes:
+  storage:

@@ -1,0 +1,47 @@
+log_level: INFO
+
+storage:
+  storage_path: ./storage/node1
+  min_free_disk_mb: 8192
+  wal:
+    max_batch_size_mb: 1
+    log_tail_mb: 1024
+    snapshot_every_mb: 256
+    snapshot_every_entries: 5000
+  index:
+    snapshot:
+      enabled: true
+    compaction:
+      enabled: true
+
+search:
+  max_search_limit: 100000
+  max_scores_ids: 100000
+
+service:
+  host: 127.0.0.1
+  http_port: 7222
+  metrics_prefix: casper_
+  enable_tls: true
+  verify_https_client_certificate: false
+  shutdown_timeout_sec: 25
+  jwt_rbac: false
+
+cluster:
+  enabled: true
+  p2p:
+    port: 7224
+    enable_tls: true
+  replication:
+    port: 7223
+    max_transfer_mb_per_sec: 50
+  write_ack_timeout_ms: 5000
+  max_inflight_entries: 16
+  max_apply_lag_mb: 1024
+  write_queue_mb: 128
+
+tls:
+  cert: ./certs/node1.crt
+  key: ./certs/node1.key
+  ca_cert: ./certs/ca.crt
+  cert_ttl: 3600
